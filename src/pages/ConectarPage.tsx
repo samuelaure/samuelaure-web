@@ -1,19 +1,19 @@
 import { CONTENT } from '../constants/content';
 
-const HablemosPage = () => {
+const ConectarPage = () => {
   return (
-    <div className="hablemos-container">
+    <div className="conectar-container">
       <iframe
         src={CONTENT.calendarUrl}
         style={{ border: 0 }}
         width="100%"
         height="100%"
         frameBorder="0"
-        title="Hablemos"
+        title="Conectar"
       ></iframe>
 
       <style>{`
-        .hablemos-container {
+        .conectar-container {
           width: 100vw;
           height: 100vh;
           overflow: hidden;
@@ -24,4 +24,4 @@ const HablemosPage = () => {
   );
 };
 
-export default HablemosPage;
+export default ConectarPage;

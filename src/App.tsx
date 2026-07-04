@@ -3,9 +3,10 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { BookingProvider } from './context/BookingContext';
 import BookingModal from './components/BookingModal';
 import HomePage from './pages/HomePage';
-import HablemosPage from './pages/HablemosPage';
+import ConectarPage from './pages/ConectarPage';
 import { Navigate, Link } from 'react-router-dom';
 import { Sun, Moon } from 'lucide-react';
+import { CONTENT } from './constants/content';
 import './styles/index.css';
 
 function App() {
@@ -36,15 +37,15 @@ function App() {
                                 {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
                                 <span>{theme === 'light' ? 'TECH' : 'LIFE'}</span>
                             </button>
-                            <Link to="/hablemos" className="header-cta">
-                                Conversemos
+                            <Link to="/conectar" className="header-cta">
+                                {CONTENT.contact.button}
                             </Link>
                         </div>
                     </header>
 
                     <Routes>
                         <Route path="/" element={<HomePage />} />
-                        <Route path="/hablemos" element={<HablemosPage />} />
+                        <Route path="/conectar" element={<ConectarPage />} />
                         <Route path="*" element={<Navigate to="/" replace />} />
                     </Routes>
 
