@@ -21,15 +21,15 @@ const HomePage = () => {
     <div className="home-content">
       {/* 1. Hero Section */}
       <section className="hero reveal">
-        <span className="badge">{CONTENT.hero.badge}</span>
-        <h1 className="hero-title">{CONTENT.hero.title}</h1>
+        <h1 className="hero-title">{CONTENT.hero.badge}</h1>
+        <p className="hero-lead">{CONTENT.hero.title}</p>
         <button className="cta-button" onClick={openBooking}>
           {CONTENT.hero.cta}
         </button>
       </section>
 
       {/* 2. Mi cliente */}
-      <section className="mi-cliente-section reveal">
+      <section className="mi-cliente-section reveal align-left">
         <h2 className="section-title">{CONTENT.miCliente.title}</h2>
         <p className="section-highlight">{CONTENT.miCliente.highlight}</p>
         {CONTENT.miCliente.paragraphs.map((p, i) => (
@@ -38,7 +38,7 @@ const HomePage = () => {
       </section>
 
       {/* 3. Mi método */}
-      <section className="mi-metodo-section reveal">
+      <section className="mi-metodo-section reveal align-right">
         <h2 className="section-title">{CONTENT.miMetodo.title}</h2>
         {CONTENT.miMetodo.paragraphs.map((p, i) => (
           <p key={i} className="section-text">{p}</p>
@@ -46,7 +46,7 @@ const HomePage = () => {
       </section>
 
       {/* 4. Ejemplos de servicio (carrusel automático) */}
-      <section className="ejemplos-section reveal">
+      <section className="ejemplos-section reveal align-left">
         <h2 className="section-title">{CONTENT.ejemplosServicio.title}</h2>
         <p className="section-intro">{CONTENT.ejemplosServicio.intro}</p>
         <div
@@ -79,7 +79,7 @@ const HomePage = () => {
       </section>
 
       {/* 5. Trabajos recientes */}
-      <section className="trabajos-section reveal">
+      <section className="trabajos-section reveal align-right">
         <h2 className="section-title">{CONTENT.trabajosRecientes.title}</h2>
         <p className="section-intro">{CONTENT.trabajosRecientes.intro}</p>
         <div className="cases-list">
@@ -95,7 +95,7 @@ const HomePage = () => {
       </section>
 
       {/* 6. ¿Cómo es trabajar contigo? */}
-      <section className="como-es-section reveal">
+      <section className="como-es-section reveal align-left">
         <h2 className="section-title">{CONTENT.comoEsTrabajar.title}</h2>
         {CONTENT.comoEsTrabajar.paragraphs.map((p, i) => (
           <p key={i} className="section-text">{p}</p>
@@ -132,24 +132,25 @@ const HomePage = () => {
           min-height: 80vh;
         }
 
-        .badge {
+        .hero-title {
           font-family: 'Oswald', sans-serif;
-          letter-spacing: 0.25em;
           text-transform: uppercase;
-          font-size: 0.85rem;
-          margin-bottom: 2.5rem;
+          letter-spacing: 0.15em;
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          margin-bottom: 2rem;
           color: var(--text-primary);
-          opacity: 0.8;
           border-bottom: 2px solid var(--text-primary);
-          padding-bottom: 0.5rem;
+          padding-bottom: 0.75rem;
         }
 
-        .hero-title {
-          font-size: clamp(2rem, 6vw, 3.75rem);
+        .hero-lead {
+          font-size: clamp(1.3rem, 3.5vw, 2rem);
+          line-height: 1.4;
           margin-bottom: 3rem;
-          line-height: 1.2;
           max-width: 950px;
-          font-weight: 700;
+          font-weight: 400;
+          color: var(--text-secondary);
         }
 
         .cta-button {
@@ -219,6 +220,24 @@ const HomePage = () => {
         .como-es-section {
           padding: var(--section-padding) 0;
           border-top: 1px solid rgba(128, 128, 128, 0.2);
+        }
+
+        .align-left .section-title,
+        .align-left .section-highlight,
+        .align-left .section-intro,
+        .align-left .section-text {
+          margin-left: 0;
+          margin-right: auto;
+          text-align: left;
+        }
+
+        .align-right .section-title,
+        .align-right .section-highlight,
+        .align-right .section-intro,
+        .align-right .section-text {
+          margin-left: auto;
+          margin-right: 0;
+          text-align: right;
         }
 
         /* Carousel */
@@ -326,6 +345,8 @@ const HomePage = () => {
 
         .closing-line {
           text-align: center;
+          max-width: var(--max-width-text);
+          margin: 0 auto;
           font-family: 'Oswald', sans-serif;
           font-size: clamp(1rem, 2.5vw, 1.3rem);
           letter-spacing: 0.03em;
@@ -336,7 +357,16 @@ const HomePage = () => {
         @media (max-width: 768px) {
           .home-content { padding: 0 1.5rem; }
           .hero { min-height: 70vh; }
-          .hero-title { line-height: 1.25; }
+          .hero-lead { line-height: 1.35; }
+
+          .align-right .section-title,
+          .align-right .section-highlight,
+          .align-right .section-intro,
+          .align-right .section-text {
+            margin-left: 0;
+            margin-right: 0;
+            text-align: left;
+          }
         }
       `}</style>
     </div>

@@ -29,17 +29,18 @@ function App() {
                             <Link to="/" className="logo-link">
                                 <h1 className="logo">Samuel Aure</h1>
                             </Link>
-                            <button
-                                className="theme-toggle"
-                                onClick={toggleTheme}
-                                title={theme === 'light' ? 'Modo Noche' : 'Modo Día'}
-                            >
-                                {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-                                <span>{theme === 'light' ? 'TECH' : 'LIFE'}</span>
-                            </button>
-                            <Link to="/conectar" className="header-cta">
-                                {CONTENT.contact.button}
-                            </Link>
+                            <div className="header-actions">
+                                <Link to="/conectar" className="header-cta">
+                                    {CONTENT.contact.button}
+                                </Link>
+                                <button
+                                    className="theme-toggle"
+                                    onClick={toggleTheme}
+                                    title={theme === 'light' ? 'Dark' : 'Light'}
+                                >
+                                    {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+                                </button>
+                            </div>
                         </div>
                     </header>
 
@@ -77,19 +78,23 @@ function App() {
             font-weight: 700;
           }
 
+          .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+          }
+
           .theme-toggle {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.6rem 1.2rem;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
             background: var(--text-primary);
             color: var(--bg-color);
             border: none;
             cursor: pointer;
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            font-weight: 600;
             transition: var(--transition-fast);
             border-radius: 4px;
           }
@@ -101,7 +106,6 @@ function App() {
 
           @media (max-width: 768px) {
             .main-header { padding: 1.5rem; }
-            .theme-toggle span { display: none; }
           }
 
           .logo-link {
@@ -110,7 +114,6 @@ function App() {
           }
 
           .header-cta {
-            margin-left: 1.5rem;
             text-decoration: none;
             color: var(--text-primary);
             font-family: 'Oswald', sans-serif;
