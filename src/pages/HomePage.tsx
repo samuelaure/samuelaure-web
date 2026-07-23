@@ -1,119 +1,73 @@
-import { useEffect, useRef, useState } from 'react';
 import { CONTENT } from '../constants/content';
 import { useBooking } from '../hooks/useBooking';
 
 const HomePage = () => {
   const { openBooking } = useBooking();
-  const [activeSlide, setActiveSlide] = useState(0);
-  const slideCount = CONTENT.ejemplosServicio.items.length;
-  const pauseRef = useRef(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!pauseRef.current) {
-        setActiveSlide((prev) => (prev + 1) % slideCount);
-      }
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [slideCount]);
 
   return (
     <div className="home-content">
-      {/* 1. Hero Section */}
+      {/* 1. Hero */}
       <section className="hero reveal">
-        <h1 className="hero-title">{CONTENT.hero.badge}</h1>
-        <p className="hero-lead">{CONTENT.hero.title}</p>
+        <span className="eyebrow">{CONTENT.hero.eyebrow}</span>
+        <h1 className="hero-headline">{CONTENT.hero.headline}</h1>
+        <p className="hero-lead">{CONTENT.hero.lead}</p>
         <button className="cta-button" onClick={openBooking}>
-          {CONTENT.hero.cta}
+          {CONTENT.ctaLabel}
         </button>
+        <span className="hero-trust">{CONTENT.hero.trust}</span>
       </section>
 
-      {/* 2. Mi cliente */}
-      <section className="mi-cliente-section reveal align-left">
-        <h2 className="section-title">{CONTENT.miCliente.title}</h2>
-        <p className="section-highlight">{CONTENT.miCliente.highlight}</p>
-        {CONTENT.miCliente.paragraphs.map((p, i) => (
-          <p key={i} className="section-text">{p}</p>
-        ))}
-      </section>
-
-      {/* 3. Mi método */}
-      <section className="mi-metodo-section reveal align-right">
-        <h2 className="section-title">{CONTENT.miMetodo.title}</h2>
-        {CONTENT.miMetodo.paragraphs.map((p, i) => (
-          <p key={i} className="section-text">{p}</p>
-        ))}
-      </section>
-
-      {/* 4. Ejemplos de servicio (carrusel automático) */}
-      <section className="ejemplos-section reveal align-left">
-        <h2 className="section-title">{CONTENT.ejemplosServicio.title}</h2>
-        <p className="section-intro">{CONTENT.ejemplosServicio.intro}</p>
-        <div
-          className="carousel"
-          onMouseEnter={() => { pauseRef.current = true; }}
-          onMouseLeave={() => { pauseRef.current = false; }}
-        >
-          <div
-            className="carousel-track"
-            style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-          >
-            {CONTENT.ejemplosServicio.items.map((item) => (
-              <div key={item.id} className="carousel-slide">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="carousel-dots">
-            {CONTENT.ejemplosServicio.items.map((item, i) => (
-              <button
-                key={item.id}
-                className={`carousel-dot ${i === activeSlide ? 'active' : ''}`}
-                onClick={() => setActiveSlide(i)}
-                aria-label={`Ir al ejemplo ${i + 1}`}
-              />
-            ))}
-          </div>
+      {/* 2. Información */}
+      <section className="info-section reveal">
+        <div className="info-block info-problem">
+          <h2 className="problem-title">
+            {CONTENT.info.problem.title}{' '}
+            <span className="accent-text">{CONTENT.info.problem.highlight}</span>
+          </h2>
+          <p className="problem-text">{CONTENT.info.problem.description}</p>
         </div>
-      </section>
 
-      {/* 5. Trabajos recientes */}
-      <section className="trabajos-section reveal align-right">
-        <h2 className="section-title">{CONTENT.trabajosRecientes.title}</h2>
-        <p className="section-intro">{CONTENT.trabajosRecientes.intro}</p>
-        <div className="cases-list">
-          {CONTENT.trabajosRecientes.cases.map((c) => (
-            <article key={c.id} className="case-card">
-              <h3>{c.title}</h3>
-              {c.paragraphs.map((p, i) => (
-                <p key={i}>{p}</p>
+        <div className="info-grid">
+          <div className="info-block">
+            <h3 className="block-title">{CONTENT.info.method.title}</h3>
+            <ul className="method-list">
+              {CONTENT.info.method.points.map((point, i) => (
+                <li key={i}>{point}</li>
               ))}
-            </article>
-          ))}
+            </ul>
+          </div>
+
+          <div className="info-block">
+            <h3 className="block-title">{CONTENT.info.services.title}</h3>
+            <ul className="chip-list">
+              {CONTENT.info.services.items.map((item, i) => (
+                <li key={i} className="chip">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="info-block proof-block">
+          <h3 className="block-title">{CONTENT.info.proof.title}</h3>
+          <div className="proof-grid">
+            {CONTENT.info.proof.cases.map((c, i) => (
+              <p key={i} className="proof-case">{c}</p>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 6. ¿Cómo es trabajar contigo? */}
-      <section className="como-es-section reveal align-left">
-        <h2 className="section-title">{CONTENT.comoEsTrabajar.title}</h2>
-        {CONTENT.comoEsTrabajar.paragraphs.map((p, i) => (
-          <p key={i} className="section-text">{p}</p>
-        ))}
-      </section>
-
-      {/* 7. El siguiente paso */}
-      <section className="siguiente-paso-section reveal">
-        <div className="siguiente-paso-card">
-          <h2 className="final-goal-title">{CONTENT.siguientePaso.title}</h2>
-          <p className="final-goal-text">{CONTENT.siguientePaso.description}</p>
-          <button className="cta-button outline" onClick={openBooking}>
-            {CONTENT.siguientePaso.cta} &rarr;
+      {/* 3. Call to action */}
+      <section className="cta-section reveal">
+        <div className="cta-card">
+          <h2 className="cta-title">{CONTENT.cta.title}</h2>
+          <p className="cta-description">{CONTENT.cta.description}</p>
+          <button className="cta-button" onClick={openBooking}>
+            {CONTENT.ctaLabel}
           </button>
+          <p className="cta-closing">{CONTENT.cta.closing}</p>
         </div>
       </section>
-
-      <p className="closing-line reveal">{CONTENT.closing}</p>
 
       <style>{`
         .home-content {
@@ -122,49 +76,63 @@ const HomePage = () => {
           padding: 0 2rem;
         }
 
+        /* Hero */
         .hero {
           text-align: center;
-          padding: var(--section-padding) 0;
+          padding: 3rem 0 4rem;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          min-height: 80vh;
+          min-height: calc(100vh - 112px);
         }
 
-        .hero-title {
+        .eyebrow {
           font-family: 'Oswald', sans-serif;
           text-transform: uppercase;
-          letter-spacing: 0.15em;
-          font-size: clamp(1.5rem, 4vw, 2.25rem);
-          font-weight: 700;
+          letter-spacing: 0.2em;
+          font-size: 0.85rem;
+          font-weight: 600;
           margin-bottom: 2rem;
-          color: var(--text-primary);
-          border-bottom: 2px solid var(--text-primary);
-          padding-bottom: 0.75rem;
-        }
-
-        .hero-lead {
-          font-size: clamp(1.3rem, 3.5vw, 2rem);
-          line-height: 1.4;
-          margin-bottom: 3rem;
-          max-width: 950px;
-          font-weight: 400;
           color: var(--text-secondary);
         }
 
+        .hero-headline {
+          font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+          font-weight: 700;
+          line-height: 1.15;
+          max-width: 18ch;
+          margin-bottom: 1.75rem;
+        }
+
+        .hero-lead {
+          font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+          line-height: 1.6;
+          color: var(--text-secondary);
+          max-width: 55ch;
+          margin-bottom: 2.5rem;
+        }
+
+        .hero-trust {
+          margin-top: 1.25rem;
+          font-size: 0.9rem;
+          color: var(--text-secondary);
+          opacity: 0.75;
+        }
+
         .cta-button {
-          padding: 1.25rem 4rem;
+          padding: 1.15rem 3.5rem;
           font-family: 'Oswald', sans-serif;
-          font-size: 1.2rem;
+          font-size: 1.05rem;
           background: var(--text-primary);
           color: var(--bg-color);
           border: none;
           cursor: pointer;
           transition: var(--transition-fast);
           text-transform: uppercase;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.08em;
           box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+          border-radius: 4px;
         }
 
         .cta-button:hover {
@@ -172,201 +140,144 @@ const HomePage = () => {
           box-shadow: 0 15px 30px rgba(0,0,0,0.15);
         }
 
-        .cta-button.outline {
-          background: transparent;
-          border: 1.5px solid var(--text-primary);
-          color: var(--text-primary);
-          box-shadow: none;
-        }
-
-        .cta-button.outline:hover {
-          background: var(--text-primary);
-          color: var(--bg-color);
-        }
-
-        .section-title {
-          font-size: clamp(2rem, 5vw, 3rem);
-          margin-bottom: 2rem;
-          font-weight: 600;
-        }
-
-        .section-highlight {
-          font-size: clamp(1.2rem, 3vw, 1.6rem);
-          font-family: 'Oswald', sans-serif;
-          line-height: 1.5;
-          margin-bottom: 2rem;
-          max-width: var(--max-width-text);
-        }
-
-        .section-intro {
-          font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-          color: var(--text-secondary);
-          margin-bottom: 3rem;
-          max-width: var(--max-width-text);
-        }
-
-        .section-text {
-          font-size: clamp(1rem, 2.2vw, 1.2rem);
-          line-height: 1.7;
-          color: var(--text-secondary);
-          max-width: var(--max-width-text);
-          margin-bottom: 1.5rem;
-        }
-
-        .mi-cliente-section,
-        .mi-metodo-section,
-        .ejemplos-section,
-        .trabajos-section,
-        .como-es-section {
+        /* Información */
+        .info-section {
           padding: var(--section-padding) 0;
           border-top: 1px solid rgba(128, 128, 128, 0.2);
-        }
-
-        .align-left .section-title,
-        .align-left .section-highlight,
-        .align-left .section-intro,
-        .align-left .section-text {
-          margin-left: 0;
-          margin-right: auto;
-          text-align: left;
-        }
-
-        .align-right .section-title,
-        .align-right .section-highlight,
-        .align-right .section-intro,
-        .align-right .section-text {
-          margin-left: auto;
-          margin-right: 0;
-          text-align: right;
-        }
-
-        /* Carousel */
-        .carousel {
-          overflow: hidden;
-          border: 1px solid var(--text-primary);
-          border-radius: 4px;
-        }
-
-        .carousel-track {
-          display: flex;
-          transition: transform 0.6s ease;
-        }
-
-        .carousel-slide {
-          flex: 0 0 100%;
-          padding: clamp(2.5rem, 6vw, 4rem);
-          min-height: 220px;
           display: flex;
           flex-direction: column;
-          justify-content: center;
+          gap: 5rem;
+        }
+
+        .info-block {
+          display: flex;
+          flex-direction: column;
           gap: 1.25rem;
         }
 
-        .carousel-slide h3 {
-          font-size: clamp(1.4rem, 3.5vw, 2rem);
-          line-height: 1.2;
+        .problem-title {
+          font-size: clamp(1.8rem, 4vw, 2.75rem);
+          line-height: 1.3;
+          max-width: 26ch;
         }
 
-        .carousel-slide p {
-          font-size: clamp(1rem, 2.2vw, 1.15rem);
-          line-height: 1.6;
+        .accent-text {
+          color: var(--text-primary);
+          opacity: 0.55;
+        }
+
+        .problem-text {
+          font-size: clamp(1rem, 2.2vw, 1.2rem);
+          line-height: 1.75;
           color: var(--text-secondary);
-        }
-
-        .carousel-dots {
-          display: flex;
-          justify-content: center;
-          gap: 0.6rem;
-          padding: 1.5rem 0;
-        }
-
-        .carousel-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          border: 1px solid var(--text-primary);
-          background: transparent;
-          cursor: pointer;
-          padding: 0;
-          transition: var(--transition-fast);
-        }
-
-        .carousel-dot.active {
-          background: var(--text-primary);
-          transform: scale(1.3);
-        }
-
-        /* Cases */
-        .cases-list {
-          display: flex;
-          flex-direction: column;
-          gap: 4rem;
-        }
-
-        .case-card h3 {
-          font-size: clamp(1.4rem, 3.5vw, 2rem);
-          margin-bottom: 1.5rem;
-          line-height: 1.25;
-        }
-
-        .case-card p {
-          font-size: clamp(1rem, 2.2vw, 1.15rem);
-          line-height: 1.7;
-          color: var(--text-secondary);
-          margin-bottom: 1.25rem;
           max-width: var(--max-width-text);
         }
 
-        .siguiente-paso-section {
+        .block-title {
+          font-size: 1rem;
+          letter-spacing: 0.08em;
+          color: var(--text-secondary);
+        }
+
+        .info-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 3rem;
+        }
+
+        .method-list {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 1.1rem;
+        }
+
+        .method-list li {
+          font-size: 1.05rem;
+          line-height: 1.6;
+          color: var(--text-secondary);
+          padding-left: 1.5rem;
+          position: relative;
+        }
+
+        .method-list li::before {
+          content: '—';
+          position: absolute;
+          left: 0;
+          opacity: 0.5;
+        }
+
+        .chip-list {
+          list-style: none;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+        }
+
+        .chip {
+          font-size: 0.9rem;
+          padding: 0.6rem 1.1rem;
+          border: 1px solid var(--text-primary);
+          border-radius: 999px;
+          color: var(--text-primary);
+        }
+
+        .proof-block {
+          padding: 3rem 0;
+          border-top: 1px solid rgba(128, 128, 128, 0.15);
+          border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+        }
+
+        .proof-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem;
+        }
+
+        .proof-case {
+          font-size: 1rem;
+          line-height: 1.65;
+          color: var(--text-secondary);
+          max-width: none;
+        }
+
+        /* CTA */
+        .cta-section {
           padding: var(--section-padding) 0;
           border-top: 1px solid rgba(128, 128, 128, 0.2);
         }
 
-        .siguiente-paso-card {
+        .cta-card {
           text-align: center;
-          max-width: 900px;
+          max-width: 700px;
           margin: 0 auto;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 2.5rem;
+          gap: 2rem;
         }
 
-        .final-goal-title {
-          font-size: clamp(2.2rem, 5vw, 3.5rem);
+        .cta-title {
+          font-size: clamp(2rem, 5vw, 3rem);
         }
 
-        .final-goal-text {
-          font-size: clamp(1.1rem, 3vw, 1.5rem);
+        .cta-description {
+          font-size: clamp(1.05rem, 2.4vw, 1.35rem);
           line-height: 1.6;
           color: var(--text-secondary);
-          max-width: var(--max-width-text);
         }
 
-        .closing-line {
-          text-align: center;
-          max-width: var(--max-width-text);
-          margin: 0 auto;
-          font-family: 'Oswald', sans-serif;
-          font-size: clamp(1rem, 2.5vw, 1.3rem);
-          letter-spacing: 0.03em;
-          padding: 3rem 0 5rem;
-          opacity: 0.75;
+        .cta-closing {
+          margin-top: 1rem;
+          font-size: 0.95rem;
+          opacity: 0.7;
         }
 
         @media (max-width: 768px) {
           .home-content { padding: 0 1.5rem; }
-          .hero { min-height: 70vh; }
-          .hero-lead { line-height: 1.35; }
-
-          .align-right .section-title,
-          .align-right .section-highlight,
-          .align-right .section-intro,
-          .align-right .section-text {
-            margin-left: 0;
-            margin-right: 0;
-            text-align: left;
-          }
+          .hero { min-height: calc(100vh - 88px); padding-top: 2rem; }
+          .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+          .proof-grid { grid-template-columns: 1fr; gap: 1.5rem; }
         }
       `}</style>
     </div>
