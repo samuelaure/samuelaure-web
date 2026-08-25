@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Patty Bro's — Fotos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{color-scheme:dark light}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,sans-serif;background:#0b0b0c;color:#eee;margin:0;padding:2rem 1rem 3rem}
+  header{max-width:1100px;margin:0 auto 1.75rem;text-align:center}
+  h1{font-size:1.4rem;margin:0 0 .4rem}
+  header p{color:#aaa;margin:0;line-height:1.5}
+  .cta{display:inline-flex;align-items:center;gap:.5rem;background:#e8b400;color:#111;font-weight:600;
+    padding:.85rem 1.5rem;border-radius:.5rem;text-decoration:none;margin-top:1.1rem;border:0;
+    font-size:1rem;cursor:pointer}
+  .cta:hover{background:#f5c518}
+  .cta:disabled{opacity:.6;cursor:default}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;
+    max-width:1100px;margin:0 auto}
+  .ph{position:relative;border-radius:.5rem;overflow:hidden;background:#1a1a1c;cursor:pointer;border:0;padding:0}
+  .ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  .ph .dl{position:absolute;bottom:.4rem;right:.4rem;background:rgba(0,0,0,.65);color:#fff;
+    border:0;border-radius:.4rem;padding:.35rem .55rem;font-size:.8rem;cursor:pointer;line-height:1}
+  .ph .dl:hover{background:rgba(0,0,0,.85)}
+  footer{text-align:center;color:#555;font-size:.8rem;margin-top:2.5rem}
+
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;
+    align-items:center;justify-content:center;flex-direction:column;gap:1rem;z-index:10;padding:1.5rem}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:75vh;border-radius:.4rem}
+  .lightbox .bar{display:flex;gap:.75rem;align-items:center}
+  .lightbox button{font-family:inherit;font-size:.9rem;cursor:pointer;border-radius:.4rem;padding:.6rem 1.1rem;border:0}
+  .lightbox .close{background:#333;color:#eee}
+  .lightbox .close:hover{background:#444}
+  .lightbox .down{background:#e8b400;color:#111;font-weight:600}
+  .lightbox .down:hover{background:#f5c518}
+
+  .toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:#1f1f22;
+    color:#ccc;padding:.6rem 1rem;border-radius:.5rem;font-size:.85rem;opacity:0;
+    transition:opacity .25s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+  (function () {
+    // Caduca 7 días desde la entrega: 2026-09-01 (UTC)
+    var EXPIRES_AT = Date.UTC(2026, 8, 1);
+    var ZIP_URL = '/public/pattybros-fotos.zip';
+    var PHOTO_COUNT = 30;
+    var app = document.getElementById('app');
+
+    if (Date.now() > EXPIRES_AT) {
+      app.innerHTML =
+        '<header style="max-width:26rem;margin:6rem auto"><h1>Enlace caducado</h1>' +
+        '<p>Este enlace de descarga ya no está disponible. Contacta a Samuel Auré para solicitar uno nuevo.</p></header>';
+      return;
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function photoUrl(n) { return '/public/fotos/pattybros-' + pad(n) + '.png'; }
+
+    function notify(evento, detalle) {
+      try {
+        fetch('/entregas/pattybros/notify.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ evento: evento, detalle: detalle || '' }),
+          keepalive: true,
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    function toast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toast._id);
+      toast._id = setTimeout(function () { t.classList.remove('show'); }, 1800);
+    }
+
+    function triggerDownload(url, filename) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function downloadPhoto(n) {
+      triggerDownload(photoUrl(n), 'pattybros-' + pad(n) + '.png');
+      notify('Descarga de foto individual', 'Foto ' + pad(n));
+      toast('Descargando foto ' + pad(n) + '…');
+    }
+
+    function downloadAll() {
+      triggerDownload(ZIP_URL, 'pattybros-fotos.zip');
+      notify('Descarga del ZIP completo', '30 fotos');
+      toast('Descargando ZIP completo…');
+    }
+
+    // ---- construir la pagina ----
+    var thumbs = '';
+    for (var i = 1; i <= PHOTO_COUNT; i++) {
+      var n = pad(i);
+      thumbs +=
+        '<button class="ph" data-n="' + n + '" aria-label="Ver foto ' + n + '">' +
+        '<img src="' + photoUrl(i) + '" loading="lazy" alt="Foto ' + n + '">' +
+        '<span class="dl" data-n="' + n + '" aria-label="Descargar foto ' + n + '">⬇</span>' +
+        '</button>';
+    }
+
+    app.innerHTML =
+      '<header>' +
+      '<h1>Patty Bro\'s — Sesión de fotos</h1>' +
+      '<p>30 fotos editadas · Disponible hasta el 1 de septiembre de 2026</p>' +
+      '<button class="cta" id="dlAll">⬇ Descargar todas (ZIP, 68 MB)</button>' +
+      '</header>' +
+      '<div class="grid">' + thumbs + '</div>' +
+      '<footer>Samuel Auré — Fotografía</footer>' +
+      '<div class="lightbox" id="lightbox">' +
+      '  <img id="lbImg" src="" alt="">' +
+      '  <div class="bar">' +
+      '    <button class="down" id="lbDown">⬇ Descargar esta foto</button>' +
+      '    <button class="close" id="lbClose">Cerrar</button>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="toast" id="toast"></div>';
+
+    document.getElementById('dlAll').addEventListener('click', downloadAll);
+
+    var lightbox = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var lbDown = document.getElementById('lbDown');
+    var currentN = null;
+
+    document.querySelectorAll('.ph').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var n = btn.getAttribute('data-n');
+        if (e.target.classList.contains('dl')) {
+          e.stopPropagation();
+          downloadPhoto(n);
+          return;
+        }
+        currentN = n;
+        lbImg.src = photoUrl(parseInt(n, 10));
+        lightbox.classList.add('open');
+      });
+    });
+
+    lbDown.addEventListener('click', function () {
+      if (currentN) downloadPhoto(currentN);
+    });
+    document.getElementById('lbClose').addEventListener('click', function () {
+      lightbox.classList.remove('open');
+    });
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // Notificar apertura de la galeria (una sola vez por sesion del navegador)
+    if (!sessionStorage.getItem('pattybros_visto')) {
+      sessionStorage.setItem('pattybros_visto', '1');
+      notify('Acceso a la galería', 'Página abierta');
+    }
+  })();
+  </script>
+</body>
+</html>
