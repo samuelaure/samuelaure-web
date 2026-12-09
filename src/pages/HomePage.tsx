@@ -1,5 +1,25 @@
+import { Link } from 'react-router-dom';
 import { CONTENT } from '../constants/content';
 import { useBooking } from '../hooks/useBooking';
+import { blogIndexPath } from '../blog/posts';
+
+const CtaPair = ({ onBooking }: { onBooking: () => void }) => (
+  <div className="cta-pair">
+    <a
+      className="cta-button"
+      href={CONTENT.linkedinUrl}
+      target="_blank"
+      rel="noopener"
+    >
+      {CONTENT.ctaPrimary.label}
+    </a>
+    <span className="cta-note">{CONTENT.ctaPrimary.note}</span>
+    <button className="cta-secondary" onClick={onBooking}>
+      {CONTENT.ctaSecondary.label}
+    </button>
+    <span className="cta-note">{CONTENT.ctaSecondary.note}</span>
+  </div>
+);
 
 const HomePage = () => {
   const { openBooking } = useBooking();
@@ -11,10 +31,7 @@ const HomePage = () => {
         <span className="eyebrow">{CONTENT.hero.eyebrow}</span>
         <h1 className="hero-headline">{CONTENT.hero.headline}</h1>
         <p className="hero-lead">{CONTENT.hero.lead}</p>
-        <button className="cta-button" onClick={openBooking}>
-          {CONTENT.ctaLabel}
-        </button>
-        <span className="hero-trust">{CONTENT.hero.trust}</span>
+        <CtaPair onBooking={openBooking} />
       </section>
 
       {/* 2. Información */}
@@ -22,9 +39,32 @@ const HomePage = () => {
         <div className="info-block info-problem">
           <h2 className="problem-title">
             {CONTENT.info.problem.title}{' '}
-            <span className="accent-text">{CONTENT.info.problem.highlight}</span>
+            <span className="accent-text">
+              {CONTENT.info.problem.highlight}
+            </span>
           </h2>
           <p className="problem-text">{CONTENT.info.problem.description}</p>
+        </div>
+
+        <div className="info-block research-block">
+          <h2 className="research-title">{CONTENT.info.research.title}</h2>
+          <p className="problem-text">{CONTENT.info.research.intro}</p>
+          <ul className="method-list">
+            {CONTENT.info.research.questions.map((q, i) => (
+              <li key={i}>{q}</li>
+            ))}
+          </ul>
+          <div className="research-outputs">
+            {CONTENT.info.research.outputs.map((o, i) => (
+              <div key={i} className="research-output">
+                <h3 className="block-title">{o.title}</h3>
+                <p>{o.text}</p>
+              </div>
+            ))}
+          </div>
+          <Link className="research-link" to={blogIndexPath('es')}>
+            {CONTENT.info.research.link} →
+          </Link>
         </div>
 
         <div className="info-grid">
@@ -41,7 +81,9 @@ const HomePage = () => {
             <h3 className="block-title">{CONTENT.info.services.title}</h3>
             <ul className="chip-list">
               {CONTENT.info.services.items.map((item, i) => (
-                <li key={i} className="chip">{item}</li>
+                <li key={i} className="chip">
+                  {item}
+                </li>
               ))}
             </ul>
           </div>
@@ -51,7 +93,9 @@ const HomePage = () => {
           <h3 className="block-title">{CONTENT.info.proof.title}</h3>
           <div className="proof-grid">
             {CONTENT.info.proof.cases.map((c, i) => (
-              <p key={i} className="proof-case">{c}</p>
+              <p key={i} className="proof-case">
+                {c}
+              </p>
             ))}
           </div>
         </div>
@@ -62,12 +106,21 @@ const HomePage = () => {
         <div className="cta-card">
           <h2 className="cta-title">{CONTENT.cta.title}</h2>
           <p className="cta-description">{CONTENT.cta.description}</p>
-          <button className="cta-button" onClick={openBooking}>
-            {CONTENT.ctaLabel}
-          </button>
+          <CtaPair onBooking={openBooking} />
           <p className="cta-closing">{CONTENT.cta.closing}</p>
         </div>
       </section>
+
+      {/* 4. Perfil técnico (audiencia secundaria) */}
+      <aside className="engineer-strip">
+        <div>
+          <h2 className="engineer-title">{CONTENT.engineer.title}</h2>
+          <p className="engineer-text">{CONTENT.engineer.text}</p>
+        </div>
+        <Link className="engineer-link" to={CONTENT.engineer.url}>
+          {CONTENT.engineer.link} →
+        </Link>
+      </aside>
 
       <style>{`
         .home-content {
@@ -101,7 +154,7 @@ const HomePage = () => {
           font-size: clamp(2.25rem, 5.5vw, 3.75rem);
           font-weight: 700;
           line-height: 1.15;
-          max-width: 18ch;
+          max-width: 22ch;
           margin-bottom: 1.75rem;
         }
 
@@ -113,14 +166,115 @@ const HomePage = () => {
           margin-bottom: 2.5rem;
         }
 
-        .hero-trust {
-          margin-top: 1.25rem;
+        .cta-pair {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.6rem;
+        }
+
+        .cta-note {
           font-size: 0.9rem;
           color: var(--text-secondary);
           opacity: 0.75;
+          max-width: 40ch;
+        }
+
+        .cta-note + .cta-secondary {
+          margin-top: 1.25rem;
+        }
+
+        .cta-secondary {
+          font-family: 'Oswald', sans-serif;
+          font-size: 0.95rem;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 0.8rem 1.6rem;
+          background: transparent;
+          color: var(--text-primary);
+          border: 1px solid var(--text-primary);
+          border-radius: 4px;
+          cursor: pointer;
+          transition: var(--transition-fast);
+        }
+
+        .cta-secondary:hover,
+        .cta-secondary:focus-visible {
+          background: var(--text-primary);
+          color: var(--bg-color);
+        }
+
+        .research-block {
+          padding-top: 3rem;
+          border-top: 1px solid rgba(128, 128, 128, 0.15);
+        }
+
+        .research-title {
+          font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+        }
+
+        .research-outputs {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+          margin-top: 1rem;
+        }
+
+        .research-output {
+          display: flex;
+          flex-direction: column;
+          gap: 0.6rem;
+        }
+
+        .research-output p {
+          line-height: 1.65;
+          color: var(--text-secondary);
+        }
+
+        .research-link,
+        .engineer-link {
+          align-self: flex-start;
+          font-family: 'Oswald', sans-serif;
+          font-weight: 600;
+          font-size: 0.95rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--text-primary);
+          text-underline-offset: 0.3em;
+        }
+
+        .engineer-strip {
+          margin: 0 0 5rem;
+          padding: 2rem 0;
+          border-top: 1px solid rgba(128, 128, 128, 0.2);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 2rem;
+        }
+
+        .engineer-title {
+          font-size: 1rem;
+          letter-spacing: 0.08em;
+          color: var(--text-secondary);
+          margin-bottom: 0.5rem;
+        }
+
+        .engineer-text {
+          font-size: 0.95rem;
+          line-height: 1.6;
+          color: var(--text-secondary);
+        }
+
+        .engineer-link {
+          align-self: center;
+          white-space: nowrap;
         }
 
         .cta-button {
+          display: inline-block;
+          text-decoration: none;
           padding: 1.15rem 3.5rem;
           font-family: 'Oswald', sans-serif;
           font-size: 1.05rem;
@@ -278,6 +432,10 @@ const HomePage = () => {
           .hero { min-height: calc(100vh - 88px); padding-top: 2rem; }
           .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
           .proof-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+          .research-outputs { grid-template-columns: 1fr; gap: 1.5rem; }
+          .engineer-strip { flex-direction: column; align-items: flex-start; gap: 1rem; }
+          .engineer-link { align-self: flex-start; }
+          .cta-button { padding: 1.1rem 2rem; }
         }
       `}</style>
     </div>

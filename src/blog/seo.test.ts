@@ -57,8 +57,16 @@ describe('seo con el contenido real', () => {
     expect(postHead(post!).noindex).toBe(true);
   });
 
-  it('prerenderiza el listado del blog', () => {
-    expect(prerenderPages()[0].path).toBe('/blog/');
+  it('prerenderiza /cv/ y el listado del blog', () => {
+    const paths = prerenderPages().map((p) => p.path);
+    expect(paths).toContain('/cv/');
+    expect(paths).toContain('/blog/');
+  });
+
+  it('incluye /cv/ en el sitemap', () => {
+    expect(buildSitemap()).toContain(
+      '<loc>https://www.samuelaure.com/cv/</loc>'
+    );
   });
 
   it('genera etiquetas de head completas y escapadas', () => {

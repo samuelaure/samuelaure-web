@@ -5,8 +5,8 @@ import { DEFAULT_LANG } from '../blog/config';
 import { CONTENT } from '../constants/content';
 
 /** Valores de la home (index.html), a los que se vuelve al salir del blog. */
-const DEFAULT_TITLE = `${CONTENT.name} | ${CONTENT.tagline}`;
-const DEFAULT_DESCRIPTION = CONTENT.hero.lead;
+const DEFAULT_TITLE = CONTENT.meta.title;
+const DEFAULT_DESCRIPTION = CONTENT.meta.description;
 
 function setMeta(name: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);

@@ -39,7 +39,7 @@ export interface HeadData {
   /** Ruta o URL de la imagen OG */
   image: string;
   imageAlt: string;
-  type: 'website' | 'article';
+  type: 'website' | 'article' | 'profile';
   lang: Lang;
   noindex?: boolean;
   prevPath?: string;

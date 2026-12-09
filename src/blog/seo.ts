@@ -19,6 +19,7 @@ import {
   type Post,
 } from './posts';
 import type { HeadData } from './types';
+import { CV } from '../constants/cv';
 
 export function absoluteUrl(pathOrUrl: string): string {
   return /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl}`;
@@ -124,6 +125,33 @@ export function postHead(post: Post): HeadData {
   };
 }
 
+/** <head> de /cv/ (perfil técnico para reclutadores). */
+export function cvHead(): HeadData {
+  return {
+    title: CV.meta.title,
+    description: CV.meta.description,
+    path: CV.path,
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: `${CV.name} · ${CV.headline}`,
+    type: 'profile',
+    lang: 'es',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      url: absoluteUrl(CV.path),
+      mainEntity: {
+        '@type': 'Person',
+        name: CV.name,
+        jobTitle: CV.headline,
+        email: `mailto:${CV.contact.email}`,
+        url: SITE_URL,
+        sameAs: [CV.contact.github, CV.contact.linkedin],
+        knowsLanguage: ['es', 'en', 'it'],
+      },
+    },
+  };
+}
+
 /** Etiquetas de <head> como HTML (las inserta el prerender). */
 export function renderHeadTags(head: HeadData): string {
   const url = absoluteUrl(head.path);
@@ -205,7 +233,7 @@ export interface PrerenderPage {
 }
 
 export function prerenderPages(): PrerenderPage[] {
-  const pages: PrerenderPage[] = [];
+  const pages: PrerenderPage[] = [{ path: CV.path, head: cvHead() }];
   for (const lang of activeLangs()) {
     for (let page = 1; page <= totalPages(lang); page++) {
       pages.push({
@@ -221,7 +249,7 @@ export function prerenderPages(): PrerenderPage[] {
 }
 
 /** Rutas de la web que no son del blog y deben estar en el sitemap. */
-export const STATIC_SITEMAP_PATHS = ['/', '/conectar'];
+export const STATIC_SITEMAP_PATHS = ['/', '/conectar', CV.path];
 
 export function buildSitemap(): string {
   // Las páginas fijas no llevan lastmod: no hay forma fiable de saber cuándo cambiaron.

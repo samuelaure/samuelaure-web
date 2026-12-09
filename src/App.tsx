@@ -4,6 +4,7 @@ import { BookingProvider } from './context/BookingContext';
 import BookingModal from './components/BookingModal';
 import HomePage from './pages/HomePage';
 import ConectarPage from './pages/ConectarPage';
+import CvPage from './pages/CvPage';
 import BlogIndexPage from './pages/BlogIndexPage';
 import BlogPostPage from './pages/BlogPostPage';
 import { BLOG_BASE, LANGS, PAGE_SEGMENT } from './blog/config';
@@ -158,6 +159,7 @@ function App() {
                 <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/conectar" element={<ConectarPage />} />
+                    <Route path="/cv" element={<CvPage />} />
                     {LANGS.flatMap((lang) => [
                         <Route
                             key={`${lang}-index`}
