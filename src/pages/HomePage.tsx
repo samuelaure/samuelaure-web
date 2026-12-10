@@ -117,9 +117,14 @@ const HomePage = () => {
           <h2 className="engineer-title">{CONTENT.engineer.title}</h2>
           <p className="engineer-text">{CONTENT.engineer.text}</p>
         </div>
-        <Link className="engineer-link" to={CONTENT.engineer.url}>
-          {CONTENT.engineer.link} →
-        </Link>
+        <div className="engineer-links">
+          <Link className="engineer-link" to={CONTENT.engineer.url}>
+            {CONTENT.engineer.link} →
+          </Link>
+          <Link className="engineer-link" to={CONTENT.engineer.nauUrl}>
+            {CONTENT.engineer.nauLink} →
+          </Link>
+        </div>
       </aside>
 
       <style>{`
@@ -242,6 +247,12 @@ const HomePage = () => {
           text-transform: uppercase;
           color: var(--text-primary);
           text-underline-offset: 0.3em;
+        }
+
+        .engineer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
         }
 
         .engineer-strip {

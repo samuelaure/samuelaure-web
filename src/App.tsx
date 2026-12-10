@@ -5,6 +5,7 @@ import BookingModal from './components/BookingModal';
 import HomePage from './pages/HomePage';
 import ConectarPage from './pages/ConectarPage';
 import CvPage from './pages/CvPage';
+import NauPage from './pages/NauPage';
 import BlogIndexPage from './pages/BlogIndexPage';
 import BlogPostPage from './pages/BlogPostPage';
 import { BLOG_BASE, LANGS, PAGE_SEGMENT } from './blog/config';
@@ -139,6 +140,9 @@ function App() {
                             <h1 className="logo">Samuel Aure</h1>
                         </Link>
                         <div className="header-actions">
+                            <Link to="/nau/" className="header-link">
+                                naŭ
+                            </Link>
                             <Link to={blogIndexPath('es')} className="header-link">
                                 {STRINGS.es.navLabel}
                             </Link>
@@ -160,6 +164,7 @@ function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/conectar" element={<ConectarPage />} />
                     <Route path="/cv" element={<CvPage />} />
+                    <Route path="/nau" element={<NauPage />} />
                     {LANGS.flatMap((lang) => [
                         <Route
                             key={`${lang}-index`}

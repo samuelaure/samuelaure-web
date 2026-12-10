@@ -93,7 +93,9 @@ export const CONTENT = {
         title: '¿Buscas un ingeniero de software?',
         text: 'También trabajo como ingeniero backend y full stack (NestJS, Node.js, TypeScript). Abierto a empleo remoto o en la zona de Alicante.',
         link: 'Ver CV',
-        url: '/cv/'
+        url: '/cv/',
+        nauLink: 'Conoce naŭ, mi consultora',
+        nauUrl: '/nau/'
     },
 
     contact: {

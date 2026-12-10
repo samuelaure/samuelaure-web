@@ -20,6 +20,7 @@ import {
 } from './posts';
 import type { HeadData } from './types';
 import { CV } from '../constants/cv';
+import { NAU } from '../constants/nau';
 
 export function absoluteUrl(pathOrUrl: string): string {
   return /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl}`;
@@ -126,6 +127,27 @@ export function postHead(post: Post): HeadData {
 }
 
 /** <head> de /cv/ (perfil técnico para reclutadores). */
+export function nauHead(): HeadData {
+  return {
+    title: NAU.meta.title,
+    description: NAU.meta.description,
+    path: NAU.path,
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: `${NAU.name} · ${NAU.eyebrow}`,
+    type: 'website',
+    lang: 'es',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: NAU.name,
+      url: absoluteUrl(NAU.path),
+      description: NAU.meta.description,
+      email: `mailto:${NAU.contact.email}`,
+      founder: { '@type': 'Person', name: CV.name, url: SITE_URL },
+    },
+  };
+}
+
 export function cvHead(): HeadData {
   return {
     title: CV.meta.title,
@@ -233,7 +255,10 @@ export interface PrerenderPage {
 }
 
 export function prerenderPages(): PrerenderPage[] {
-  const pages: PrerenderPage[] = [{ path: CV.path, head: cvHead() }];
+  const pages: PrerenderPage[] = [
+    { path: CV.path, head: cvHead() },
+    { path: NAU.path, head: nauHead() },
+  ];
   for (const lang of activeLangs()) {
     for (let page = 1; page <= totalPages(lang); page++) {
       pages.push({
@@ -249,7 +274,7 @@ export function prerenderPages(): PrerenderPage[] {
 }
 
 /** Rutas de la web que no son del blog y deben estar en el sitemap. */
-export const STATIC_SITEMAP_PATHS = ['/', '/conectar', CV.path];
+export const STATIC_SITEMAP_PATHS = ['/', '/conectar', CV.path, NAU.path];
 
 export function buildSitemap(): string {
   // Las páginas fijas no llevan lastmod: no hay forma fiable de saber cuándo cambiaron.
