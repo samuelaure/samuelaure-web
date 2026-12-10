@@ -33,5 +33,13 @@ npm run dev
 npm run build
 ```
 
+## 📝 Blog
+
+Artículos en Markdown dentro de `content/blog/` (sin base de datos ni CMS).
+`npm run build` genera además el HTML estático de `/blog`, de cada artículo, sus
+imágenes Open Graph, `/sitemap.xml` y `/blog/rss.xml` (ver `scripts/prerender.mjs`).
+
+👉 **[Cómo publicar un artículo](content/blog/README.md)**
+
 ## 📄 License
 Proprietary - Samuel Auré
